@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nica | Digital Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- BACKGROUND CAROUSEL -->
+    <div class="carousel">
+        <img class="active" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85" alt="Technology">
+
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=85" alt="Computer">
+
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1800&q=85" alt="Workspace">
+    </div>
+
+    <div class="overlay"></div>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">NICA.DEGORO</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HOME -->
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+            <small>BSCS STUDENT | FUTURE DEVELOPER</small>
+
+            <h1>Hello, I'm<br><span>Nica Degoro</span></h1>
+
+            <p>
+                A Computer Science student who loves
+                technology, creative design, and web development.
+                I enjoy learning new programming skills
+                and creating modern digital experiences.
+            </p>
+
+            <a href="#projects" class="button">Explore Projects</a>
+            <a href="#about" class="button button-outline">About Me</a>
+        </div>
+
+        <div class="photo-frame">
+            <img src="my-photo.jpg" alt="Nica Degoro" class="profile">
+        </div>
+
+        <div class="dots">
+            <button class="dot active" aria-label="Slide 1"></button>
+            <button class="dot" aria-label="Slide 2"></button>
+            <button class="dot" aria-label="Slide 3"></button>
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h2 class="section-title">About <span>Me</span></h2>
+        <div class="about-box">
+            <p>
+                Hi! I am Nica Degoro, a Bachelor of Science
+                in Computer Science student.
+
+                I am interested in technology, programming,
+                and designing websites. My goal is to improve
+                my skills and create useful digital projects
+                in the future.
+            </p>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <h2 class="section-title">My <span>Skills</span></h2>
+        <div class="skills-container">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">Python</div>
+            <div class="skill">Web Design</div>
+            <div class="skill">Problem Solving</div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <h2 class="section-title">My <span>Projects</span></h2>
+
+        <div class="projects-container">
+
+            <div class="project-card">
+                <small>WEB PROJECT</small>
+                <h3>Landing Page</h3>
+                <p>A personal portfolio website with a background image carousel.</p>
+            </div>
+
+            <div class="project-card">
+                <small>PROGRAMMING</small>
+                <h3>Store Inventory</h3>
+                <p>A simple program for displaying products and their quantities.</p>
+            </div>
+
+            <div class="project-card">
+                <small>WEB PROJECT</small>
+                <h3>Calculator</h3>
+                <p>A beginner calculator project for practicing programming.</p>
+            </div>
+
+            <div class="project-card">
+                <small>FUTURE PROJECT</small>
+                <h3>Digital Portfolio</h3>
+                <p>A collection of future technology and web development projects.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2 class="section-title">Contact <span>Me</span></h2>
+
+        <div class="contact-box">
+            <p>Thank you for visiting my portfolio!</p>
+            <p>
+                Email:
+                <a href="mailto:your-nicadegoro11@gmail.com">
+                    your-nicadegoro11@gmail.com
+                </a>
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Nica Degoro | BSCS Student
+    </footer>
+
+    
+<script>
+const slides = document.querySelectorAll(".carousel img");
+const dots = document.querySelectorAll(".dot");
+
+let currentSlide = 0;
+
+function showSlide(index) {
+
+    slides.forEach(function(slide) {
+        slide.classList.remove("active");
+    });
+
+    dots.forEach(function(dot) {
+        dot.classList.remove("active");
+    });
+
+    currentSlide = index;
+
+    slides[currentSlide].classList.add("active");
+    dots[currentSlide].classList.add("active");
+}
+
+dots.forEach(function(dot, index) {
+    dot.addEventListener("click", function() {
+        showSlide(index);
+    });
+});
+
+setInterval(function() {
+    let nextSlide = (currentSlide + 1) % slides.length;
+    showSlide(nextSlide);
+}, 3000);
+
+</script>
+
+</body>
+</html>
+
